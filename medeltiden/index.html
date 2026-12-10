@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medeltiden</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: en smal mobilkolumn där varje vy har ett enda nästa steg. */
+:root {
+  --bg: #F1F4F7; --surface: #FFFFFF; --fg: #18263A; --muted: #4B5A6E; --line: #D5DBE3;
+  --blue: #1F5FA8; --blue-soft: #E4EEF8; --on-blue: #FFFFFF;
+  --orange: #A84A0C; --orange-soft: #FBEDE2; --panel: #18263A; --on-panel: #FFFFFF; --track: #40506A; --meter: #F2A25C;
+  --display: Bitter, Georgia, serif; --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111A26; --surface: #1B2736; --fg: #EAF0F6; --muted: #AEBBCB; --line: #34445A;
+  --blue: #8FBDF0; --blue-soft: #203A58; --on-blue: #0E1A28;
+  --orange: #F2A25C; --orange-soft: #43301F; --panel: #243449; --on-panel: #FFFFFF; --track: #4B5D76; --meter: #F2A25C; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111A26; --surface: #1B2736; --fg: #EAF0F6; --muted: #AEBBCB; --line: #34445A;
+  --blue: #8FBDF0; --blue-soft: #203A58; --on-blue: #0E1A28;
+  --orange: #F2A25C; --orange-soft: #43301F; --panel: #243449; --on-panel: #FFFFFF; --track: #4B5D76; --meter: #F2A25C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.5 var(--body); }
+#app { max-width: 640px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 30px; } h2 { font-size: 20px; }
+p { margin: 0; }
+.eyebrow { font-size: 14px; font-weight: 700; color: var(--orange); }
+.stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.muted { color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.primary, .secondary { min-height: 50px; padding: 10px 16px; border-radius: 10px; font-weight: 700; width: 100%; }
+.primary { background: var(--blue); color: var(--on-blue); border: 0; }
+.secondary { background: var(--surface); border: 1px solid var(--line); }
+.back { align-self: flex-start; min-height: 44px; background: none; border: 0; padding: 0; color: var(--blue); font-weight: 700; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hero { background: var(--panel); color: var(--on-panel); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hero h2 { font-size: 22px; }
+.meter { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--meter); }
+.hero button { min-height: 48px; border: 0; border-radius: 10px; background: #FFFFFF; color: #18263A; font-weight: 700; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mode { text-align: left; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 2px; }
+.mode b { font-size: 17px; } .mode span { font-size: 15px; color: var(--muted); }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row { width: 100%; min-height: 54px; padding: 8px 14px; background: none; border: 0; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; text-align: left; }
+.row:first-child { border-top: 0; }
+.row .n { width: 22px; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.row .t { flex: 1; min-width: 0; }
+.tag { font-size: 14px; font-weight: 700; flex-shrink: 0; }
+.tag.Kan { color: var(--blue); } .tag.Nästan { color: var(--orange); } .tag.Öva { color: var(--muted); }
+.hint { background: var(--blue-soft); border-radius: 12px; padding: 14px; }
+.hint ul { margin: 6px 0 0; padding-left: 20px; }
+label { font-weight: 700; }
+textarea { width: 100%; min-height: 160px; border: 1px solid var(--muted); border-radius: 12px; padding: 14px; background: var(--surface); color: var(--fg); font: 400 17px/1.5 var(--body); resize: vertical; }
+.check { width: 100%; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.check.on { background: var(--blue-soft); border-color: var(--blue); }
+.box { width: 24px; height: 24px; flex-shrink: 0; border: 2px solid var(--blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--on-blue); line-height: 1; margin-top: 1px; }
+.check.on .box { background: var(--blue); }
+mark { background: var(--orange-soft); color: var(--fg); padding: 0 3px; border-radius: 3px; }
+.check small { display: table; margin-bottom: 5px; padding: 2px 8px; border-radius: 6px; font-size: 14px; font-weight: 700; color: var(--orange); background: var(--orange-soft); }
+.tip { background: var(--orange-soft); border-radius: 12px; padding: 14px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+summary { font-weight: 700; min-height: 28px; cursor: pointer; }
+details p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rate button { min-height: 50px; border-radius: 10px; font-weight: 700; background: var(--surface); border: 1px solid var(--muted); }
+.rate button.on { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+.opt { width: 100%; min-height: 54px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; }
+.opt.right { background: var(--blue-soft); border-color: var(--blue); }
+.opt.wrong { background: var(--orange-soft); border-color: var(--orange); }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.stats b { display: block; font: 700 28px/1.1 var(--display); }
+.copybox { width: 100%; min-height: 200px; }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// Lägg hennes nya svar i fältet "now" när de är klara. Då visas de i stället för "first".
+var QUESTIONS = [
+  { n: 1, part: "A", short: "Västroms fall och följderna", q: "Varför föll Västrom 476 e.Kr. och vilka följder fick det för hur människor levde i Europa?",
+    first: "Västrom föll eftersom att riket hade problem med ekonomi, politik, instabilitet och attacker från olika germanska folk.",
+    now: "", tip: "Bra att du har med flera orsaker. Förklara hur de hänger ihop, och glöm inte andra delen av frågan: följderna.",
+    parts: [
+      ["Säg vilka orsakerna var", "Västrom föll eftersom riket hade problem med ekonomi, politik, instabilitet och attacker från olika germanska folk."],
+      ["Förklara orsakerna", "{+Krigen mot germanerna pågick hela tiden och kostade mycket pengar och människoliv. Staten hade också stora kostnader för löner till alla tjänstemän, och de fattiga som staten försörjde blev allt fler. Skatterna måste höjas, men allt färre kunde betala.+}"],
+      ["Följder i städerna", "{+Det fanns inga pengar till att laga vattenledningar och avlopp, och maten kom inte fram. Städerna förföll och många flyttade ut på landet, där de odlade sin egen mat.+}"],
+      ["Följder i Europa", "{+Europa delades upp i många mindre riken, handeln minskade och kyrkan blev det som höll ihop Europa.+}"]
+    ] },
+  { n: 2, part: "B", short: "Feodalismen: vem tjänade mest?", q: "Feodalismen var ett samhällssystem som byggde på en stark uppdelning. Vad fick kungen, adeln och bönderna ut av systemet, och vem tjänade mest på det?",
+    first: "Kungen fick hjälp av adeln att styra landet och försvara det. Adeln fick jord och rikedomar i utbyte mot att de hjälpte kungen med soldater och skydd.",
+    now: "", tip: "Bra om kungen och adeln. Du behöver också ha med bönderna och svara på vem som tjänade mest.",
+    parts: [
+      ["Förklara varför systemet behövdes", "{+Kungarna hade svårt att kontrollera stora områden och behövde hjälp. Därför gav kungen landområden till stormän, som själva fick kontrollera och beskatta dem. En storman kunde i sin tur dela ut delar av marken till mindre stormän.+}"],
+      ["Vad kungen fick", "Kungen fick hjälp av adeln att styra landet och försvara det{+, och han fick in skatt från större områden+}."],
+      ["Vad adeln fick", "Adeln fick jord och rikedomar i utbyte mot att de hjälpte kungen med soldater och skydd. {+De fick också en del av skatten. Efter hand fick marken gå i arv, och så fick Europa en adelsklass. Vems son man var blev viktigare än vad man kunde.+}"],
+      ["Vad bönderna fick", "{+Bönderna fick skydd och fick odla jorden, men de fick arbeta för adeln och betala skatt. När stormännen kom närmare blev det svårare att komma undan skatterna.+}"],
+      ["Säg vem som tjänade mest", "{+Adeln tjänade mest, eftersom de fick jord, makt och skatt som de kunde lämna i arv, medan bönderna gjorde arbetet.+}"]
+    ] },
+  { n: 3, part: "B", short: "Svårt att byta samhällsklass", q: "Varför var det svårt att byta samhällsklass under medeltiden, och vad betydde det för människors liv?",
+    first: "Det var svårt att byta samhällsklass eftersom samhället var uppdelat och människors position ofta bestämdes av vilken familj de föddes i. Bönder hade få möjligheter att bli rika eller få högre status. Det betydde att människors möjligheter i livet var begränsade och att de oftast levde samma liv som sina föräldrar.",
+    now: "", tip: "Starkt svar. Säg också vilka grupperna var, så blir det tydligare vad samhället var uppdelat i.",
+    parts: [
+      ["Förklara varför", "Det var svårt att byta samhällsklass eftersom samhället var uppdelat och människors position ofta bestämdes av vilken familj de föddes i."],
+      ["Säg vilka grupperna var", "{+Samhället var uppdelat i stånd: adeln, prästerna, borgarna och bönderna.+}"],
+      ["Ge exempel", "Bönder hade få möjligheter att bli rika eller få högre status."],
+      ["Säg vad det betydde", "Det betydde att människors möjligheter i livet var begränsade och att de oftast levde samma liv som sina föräldrar."]
+    ] },
+  { n: 4, part: "B", short: "Kyrkans makt: tro, kunskap, rikedom", q: "Kyrkan hade makt genom tro, kunskap och rikedom. Hur hängde de tre sakerna ihop, och vad hände när människor började kritisera kyrkans rikedom?",
+    first: "Kyrkan hade makt eftersom människor trodde på Gud och var beroende av kyrkan för religiös vägledning. Kyrkan hade också mycket kunskap eftersom präster och munkar kunde läsa och skriva.",
+    now: "", tip: "Bra om tro och kunskap. Du behöver också ha med rikedomen, hur de tre hänger ihop och vad kritiken ledde till.",
+    parts: [
+      ["Tro", "Kyrkan hade makt eftersom människor trodde på Gud och var beroende av kyrkan för religiös vägledning. {+För att bli garanterad en plats i paradiset var man tvungen att leva enligt kyrkans regler. Kyrkans normer och tankesätt präglade hela samhället, även lagarna.+}"],
+      ["Kunskap", "Kyrkan hade också mycket kunskap eftersom präster och munkar kunde läsa och skriva{+, och kungarna behövde dem som skrivare och rådgivare. Klostren hade kontakt med andra kloster i hela Europa, så ny teknik, uppfinningar och arkitektur kom ofta först dit. Klostren blev centrum för vetenskap och lärande+}."],
+      ["Rikedom", "{+Folket betalade skatt till kyrkan, tionde, en tiondel av det de producerade. Många gav också jord och gåvor för att få ett bättre liv efter döden.+}"],
+      ["Förklara hur de hänger ihop", "{+Tron gjorde att folk gav pengar, pengarna betalade kloster och skolor, och kunskapen gav kyrkan ännu mer makt.+}"],
+      ["Vad kritiken ledde till", "{+Kyrkan sålde avlatsbrev, som skulle ge förlåtelse för synder. Martin Luther kritiserade det 1517, och det ledde till reformationen. Kyrkan delades i en katolsk och en protestantisk del, och i Sverige tog Gustav Vasa över kyrkans egendomar.+}"]
+    ] },
+  { n: 5, part: "C", short: "Från bättre jordbruk till fler städer", q: "Beskriv kedjan från bättre jordbruk till fler städer. Vilka steg fanns däremellan, och vilka nya grupper i samhället växte fram?",
+    first: "Jordbruket förbättrades genom nya redskap och metoder, till exempel bättre plogar och växelbruk. Detta gjorde att mer mat kunde produceras. När det fanns mer mat ökade befolkningen. Fler människor kunde då arbeta med annat än jordbruk, till exempel handel och hantverk.",
+    now: "", tip: "Bra kedja. Gör den klar hela vägen till städerna och nämn de nya grupperna.",
+    parts: [
+      ["Bättre jordbruk", "Jordbruket förbättrades genom nya redskap och metoder, till exempel bättre plogar och växelbruk. Detta gjorde att mer mat kunde produceras."],
+      ["Fler människor", "När det fanns mer mat ökade befolkningen. {+Samtidigt gjorde de nya redskapen att det inte behövdes lika många arbetare i jordbruket. Jorden räckte inte till alla, och ofta ärvde bara den äldsta sonen gården.+}"],
+      ["Nya arbeten", "Fler människor kunde då arbeta med annat än jordbruk, till exempel handel och hantverk."],
+      ["Städer och nya grupper", "{+De samlades där de kunde sälja sina varor, och där växte städer fram. Nya grupper var köpmän och hantverkare, som kallades borgare.+}"]
+    ] },
+  { n: 6, part: "C", short: "Varför städerna blev viktiga", q: "Varför blev städerna viktiga för både handel och nya idéer? Vad skilde livet i staden från livet på landet?",
+    first: "Städerna blev viktiga eftersom människor kunde köpa och sälja varor och träffa människor från olika platser. Det gjorde att nya idéer, kunskaper och uppfinningar spreds. I städerna arbetade många med handel och hantverk, medan människor på landet främst arbetade med jordbruk. Städerna gav också fler möjligheter att utbilda sig och arbeta med olika yrken.",
+    now: "", tip: "Bra svar på båda delarna. Lägg till varför folk ville flytta till staden.",
+    parts: [
+      ["Handel", "Städerna blev viktiga eftersom människor kunde köpa och sälja varor och träffa människor från olika platser."],
+      ["Nya idéer", "Det gjorde att nya idéer, kunskaper och uppfinningar spreds."],
+      ["Staden och landet", "I städerna arbetade många med handel och hantverk, medan människor på landet främst arbetade med jordbruk. Städerna gav också fler möjligheter att utbilda sig och arbeta med olika yrken."],
+      ["Frihet och chans att klättra", "{+I staden var man friare. En ofri bonde som hade bott i en stad i ett år och en dag kunde bli fri, och därifrån kommer uttrycket ”stadsluft gör fri”. Man kunde lära sig ett yrke i ett skrå och bli borgare, så det man kunde betydde mer än vilken familj man föddes i. Många städer hade också murar som gav skydd.+}"]
+    ] },
+  { n: 7, part: "C", short: "Digerdöden och makten", q: "Digerdöden ändrade vem som hade makt. Varför blev arbetarna starkare, och hur reagerade adeln?",
+    first: "", now: "", tip: "Börja med vad digerdöden var, och förklara sedan steg för steg varför arbetarna blev starkare.",
+    parts: [
+      ["Säg vad som hände", "{+Digerdöden kom till Europa runt 1350, och minst en tredjedel av befolkningen dog.+}"],
+      ["Varför arbetarna blev starkare", "{+Eftersom så många dog blev det brist på arbetare. Då kunde de som överlevde kräva högre lön och bättre villkor.+}"],
+      ["Hur adeln reagerade", "{+Adeln ville inte förlora sin makt och försökte hålla nere lönerna med lagar.+}"],
+      ["Vad det ledde till", "{+Det ledde till bondeuppror, till exempel i England 1381.+}"]
+    ] },
+  { n: 9, part: "D", short: "Övergången till renässansen", q: "Vilka förändringar under medeltiden ledde till övergången till renässansen? Var övergången ett brott med medeltiden eller en fortsättning?",
+    first: "Förändringar som växande städer, ökad handel, rikare borgare och större intresse för utbildning och vetenskap ledde till renässansen. Människor började intressera sig mer för människan, konst, vetenskap och antikens idéer. Övergången var både ett brott och en fortsättning. Det var ett brott eftersom nya idéer växte fram, men också en fortsättning eftersom många förändringar hade börjat redan under medeltiden.",
+    now: "", tip: "Mycket bra svar. Ge gärna ett konkret exempel på något som var nytt.",
+    parts: [
+      ["Förändringar som ledde dit", "Förändringar som växande städer, ökad handel, rikare borgare och större intresse för utbildning och vetenskap ledde till renässansen."],
+      ["Vad som var nytt", "Människor började intressera sig mer för människan, konst, vetenskap och antikens idéer. {+Ett exempel är boktryckarkonsten, som gjorde att idéer kunde spridas mycket snabbare.+}"],
+      ["Brott eller fortsättning", "Övergången var både ett brott och en fortsättning. Det var ett brott eftersom nya idéer växte fram, men också en fortsättning eftersom många förändringar hade börjat redan under medeltiden."]
+    ] }
+];
+var PARTS = { A: "A. Från Rom till medeltid", B: "B. Samhället: kung, adel, bönder och kyrka", C: "C. Jordbruk, städer och digerdöden", D: "D. Mot renässansen" };
+var QUIZ = [
+  { t: "Munkar och präster var nästan de enda som kunde läsa och skriva.", a: "Kyrkan", w: "Kunskapen gav kyrkan makt." },
+  { t: "Adeln fick jord av kungen och lovade att ställa upp med soldater.", a: "Feodalismen", w: "Jord byttes mot soldater och skydd." },
+  { t: "Det blev brist på arbetare, så de som överlevde kunde kräva högre lön.", a: "Digerdöden", w: "När så många dog blev arbetarna färre och därför starkare." },
+  { t: "Köpmän och hantverkare blev en ny grupp som kallades borgare.", a: "Städerna", w: "Borgarna bodde och arbetade i städerna." },
+  { t: "Alla fick betala tionde, en tiondel av det de producerade.", a: "Kyrkan", w: "Tionde var en anledning till att kyrkan blev så rik." },
+  { t: "En ofri bonde som bott här i ett år och en dag kunde bli fri.", a: "Städerna", w: "”Stadsluft gör fri” var en anledning till att folk flyttade till städerna." },
+  { t: "Bönderna fick skydd men fick arbeta och betala skatt till adeln.", a: "Feodalismen", w: "Bönderna stod längst ner och gav arbete och skatt i utbyte mot skydd." },
+  { t: "Minst en tredjedel av Europas befolkning dog.", a: "Digerdöden", w: "Pesten runt 1350 var en av de värsta katastroferna i Europas historia." },
+  { t: "Klostren hade kontakt med varandra över hela Europa, så ny teknik kom ofta först dit.", a: "Kyrkan", w: "Klostren var centrum för vetenskap och lärande." },
+  { t: "Marken gick i arv, och vems son man var blev viktigare än vad man kunde.", a: "Feodalismen", w: "Så växte en adelsklass fram." },
+  { t: "Hit kom människor från olika platser, och nya idéer spreds.", a: "Städerna", w: "När människor möttes för att handla spreds också idéer och kunskap." },
+  { t: "Adeln stiftade lagar för att hålla nere lönerna.", a: "Digerdöden", w: "Adeln försökte behålla sin makt när arbetarna blev starkare." },
+  { t: "Martin Luther kritiserade att man kunde köpa förlåtelse för synder.", a: "Kyrkan", w: "Kritiken mot kyrkans rikedom ledde till reformationen." },
+  { t: "Den äldsta sonen ärvde gården, så de yngre syskonen fick söka arbete någon annanstans.", a: "Städerna", w: "Många som inte fick någon jord flyttade till staden för att arbeta." },
+  { t: "Kungen behövde stormännens hjälp för att kontrollera stora områden.", a: "Feodalismen", w: "Kungen gav stormännen mark att styra och beskatta." }
+];
+var CRITERIA = ["Feodalismen", "Kyrkan", "Städerna", "Digerdöden"];
+var KEY = "medeltiden-plugg-v1";
+var saved = { answers: {}, ratings: {}, checks: {} };
+try { var raw = localStorage.getItem(KEY); if (raw) saved = Object.assign(saved, JSON.parse(raw)); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+var view = { name: "start" };
+var app = document.getElementById("app");
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function fmt(s) { return esc(s).replace(/\{\+(.*?)\+\}/g, '<mark>$1</mark>'); }
+function byN(n) { return QUESTIONS.filter(function (x) { return x.n === n; })[0]; }
+function nextToPractise(after) {
+  var open = QUESTIONS.filter(function (x) { return saved.ratings[x.n] !== "Kan"; });
+  if (!open.length) return null;
+  var later = open.filter(function (x) { return x.n > after; });
+  return (later[0] || open[0]).n;
+}
+function knownCount() { return QUESTIONS.filter(function (x) { return saved.ratings[x.n] === "Kan"; }).length; }
+
+function renderStart() {
+  var k = knownCount(), total = QUESTIONS.length, next = nextToPractise(0);
+  var html = '<div class="stack"><div class="eyebrow">Historia · provfrågor</div><h1>Medeltiden</h1></div>';
+  html += '<div class="hero"><h2>Du kan ' + k + ' av ' + total + ' frågor</h2><div class="meter"><span style="width:' + Math.round(k / total * 100) + '%"></span></div>' +
+    (next ? '<button data-open="' + next + '">Öva på nästa fråga</button>' : '<button data-mode="prov">Testa dig i provläge</button>') + '</div>';
+  html += '<div class="modes"><button class="mode" data-mode="quiz"><b>Snabbförhör</b><span>Vilken del handlar det om?</span></button><button class="mode" data-mode="prov"><b>Provläge</b><span>Alla frågor utan hjälp</span></button></div>';
+  Object.keys(PARTS).forEach(function (p) {
+    html += '<section class="stack"><h2>' + PARTS[p] + '</h2>' + '' + '<div class="list">';
+    QUESTIONS.filter(function (x) { return x.part === p; }).forEach(function (x) {
+      var r = saved.ratings[x.n];
+      html += '<button class="row" data-open="' + x.n + '"><span class="n">' + x.n + '</span><span class="t">' + esc(x.short) + '</span>' + (r ? '<span class="tag ' + r.split(" ")[0] + '">' + esc(r) + '</span>' : '') + '</button>';
+    });
+    html += '</div></section>';
+  });
+  html += '<button class="secondary" data-action="copyview">Kopiera mina svar</button>';
+  app.innerHTML = html;
+}
+
+function renderQuestion() {
+  var x = byN(view.n), prov = !!view.prov, shown = !!view.shown;
+  var position = prov ? (view.i + 1) + ' av ' + view.order.length : 'Fråga ' + x.n;
+  var html = '<div class="top"><button class="back" data-action="home">Alla frågor</button><span class="muted">' + position + '</span></div>';
+  html += '<div class="stack"><div class="eyebrow">' + PARTS[x.part] + '</div><h1>' + esc(x.q) + '</h1></div>';
+  if (!prov) {
+    html += '<div class="hint"><b>Skriv hela tanken. Har du med:</b><ul>' + x.parts.map(function (p) { return '<li>' + esc(p[0]) + '?</li>'; }).join('') + '</ul></div>';
+  }
+  html += '<div class="stack"><label for="answer-' + x.n + '">Ditt svar</label><textarea id="answer-' + x.n + '" data-answer="' + x.n + '">' + esc(saved.answers[x.n] || '') + '</textarea></div>';
+  if (!shown) {
+    html += '<button class="primary" data-action="compare">Jämför mitt svar</button>';
+  } else {
+    var checks = saved.checks[x.n] || {};
+    html += '<section class="stack"><h2>Exempelsvar</h2><p class="muted">Rubrikerna visar svarets delar. Svaret bygger på det du har skrivit, och <mark>markerad text</mark> är tillägg. Bocka för det du fick med.</p>' + x.parts.map(function (p, i) {
+      var on = !!checks[i];
+      return '<button class="check' + (on ? ' on' : '') + '" data-check="' + i + '" aria-pressed="' + on + '"><span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span><small>' + esc(p[0]) + '</small>' + fmt(p[1]) + '</span></button>';
+    }).join('') + '</section>';
+    var mine = x.now || x.first;
+    html += '<div class="tip"><b>Tänk på:</b> ' + esc(x.tip) + '</div>';
+    html += '<details><summary>' + (x.now ? 'Ditt senaste svar' : 'Ditt första svar') + '</summary><p>' + (mine ? esc(mine) : 'Inget svar skrivet än.') + '</p></details>';
+    html += '<section class="stack"><h2>Hur gick det?</h2><div class="rate">' + ["Öva mer", "Nästan", "Kan"].map(function (r) {
+      return '<button class="' + (saved.ratings[x.n] === r ? 'on' : '') + '" data-rate="' + r + '">' + r + '</button>';
+    }).join('') + '</div></section>';
+    html += '<button class="primary" data-action="next">' + (prov && view.i === view.order.length - 1 ? 'Se resultat' : 'Nästa fråga') + '</button>';
+  }
+  app.innerHTML = html;
+}
+
+function renderQuiz() {
+  var q = QUIZ[view.i];
+  var html = '<div class="top"><button class="back" data-action="home">Alla frågor</button><span class="muted">' + (q ? (view.i + 1) + ' av ' + QUIZ.length : 'Klart') + '</span></div>';
+  if (!q) {
+    html += '<h1>' + view.score + ' av ' + QUIZ.length + ' rätt</h1><p>Förklara nu med egna ord i provfrågorna. Det är så de kommer på provet.</p><button class="primary" data-mode="quiz">Börja om</button>';
+  } else {
+    var answered = view.picked != null;
+    html += '<div class="eyebrow">Vilken del handlar det om?</div><h1>' + esc(q.t) + '</h1><div class="stack">' + CRITERIA.map(function (c) {
+      var right = answered && c === q.a, wrong = answered && c === view.picked && c !== q.a;
+      return '<button class="opt' + (right ? ' right' : wrong ? ' wrong' : '') + '" data-pick="' + c + '"><span>' + c + '</span><span>' + (right ? 'Rätt' : wrong ? 'Inte den' : '') + '</span></button>';
+    }).join('') + '</div>';
+    if (answered) html += '<div class="note">' + esc(q.w) + '</div><button class="primary" data-action="quiznext">' + (view.i === QUIZ.length - 1 ? 'Se resultat' : 'Nästa') + '</button>';
+  }
+  app.innerHTML = html;
+}
+
+function renderResult() {
+  var counts = { "Kan": 0, "Nästan": 0, "Öva mer": 0 };
+  QUESTIONS.forEach(function (x) { var r = saved.ratings[x.n]; if (counts[r] !== undefined) counts[r]++; });
+  var rest = QUESTIONS.filter(function (x) { return saved.ratings[x.n] !== "Kan"; });
+  var html = '<button class="back" data-action="home">Alla frågor</button><div class="stack"><div class="eyebrow">Provläge klart</div><h1>' + (rest.length ? 'Frågor kvar att öva på: ' + rest.length : 'Du kan alla frågor') + '</h1></div>';
+  html += '<div class="stats"><div><b>' + counts["Kan"] + '</b>Kan</div><div><b>' + counts["Nästan"] + '</b>Nästan</div><div><b>' + counts["Öva mer"] + '</b>Öva mer</div></div>';
+  if (rest.length) {
+    html += '<section class="stack"><h2>Öva på de här</h2><div class="list">' + rest.map(function (x) {
+      return '<button class="row" data-open="' + x.n + '"><span class="n">' + x.n + '</span><span class="t">' + esc(x.short) + '</span></button>';
+    }).join('') + '</div></section>';
+  }
+  app.innerHTML = html;
+}
+
+function buildExport() {
+  return QUESTIONS.map(function (x) { return x.n + '. ' + x.q + '\n' + (saved.answers[x.n] || '(inget svar)'); }).join('\n\n');
+}
+function renderCopy() {
+  app.innerHTML = '<button class="back" data-action="home">Alla frågor</button><h1>Kopiera mina svar</h1><p>Kopiera texten och klistra in den i chatten när svaren ska jämföras.</p>' +
+    '<label for="copy-box">Dina svar</label><textarea class="copybox" id="copy-box" readonly>' + esc(buildExport()) + '</textarea><button class="primary" data-action="copy">Kopiera</button><p id="copy-status" class="muted" role="status"></p>';
+}
+function render(keepScroll) {
+  if (view.name === "start") renderStart();
+  else if (view.name === "question") renderQuestion();
+  else if (view.name === "quiz") renderQuiz();
+  else if (view.name === "result") renderResult();
+  else if (view.name === "copy") renderCopy();
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+app.addEventListener("input", function (e) {
+  var n = e.target.getAttribute("data-answer");
+  if (n) { saved.answers[n] = e.target.value; save(); }
+});
+app.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  var d = b.dataset;
+  if (d.open) { view = { name: "question", n: +d.open }; return render(); }
+  if (d.mode === "quiz") { view = { name: "quiz", i: 0, score: 0, picked: null }; return render(); }
+  if (d.mode === "prov") {
+    var order = QUESTIONS.map(function (x) { return x.n; });
+    view = { name: "question", prov: true, order: order, i: 0, n: order[0] };
+    return render();
+  }
+  if (d.pick && view.picked == null) {
+    view.picked = d.pick; if (d.pick === QUIZ[view.i].a) view.score++;
+    return render(true);
+  }
+  if (d.check !== undefined) {
+    var c = saved.checks[view.n] || {}; c[d.check] = !c[d.check]; saved.checks[view.n] = c; save();
+    return render(true);
+  }
+  if (d.rate) { saved.ratings[view.n] = d.rate; save(); return render(true); }
+  switch (d.action) {
+    case "home": view = { name: "start" }; return render();
+    case "copyview": view = { name: "copy" }; return render();
+    case "compare": view.shown = true; return render(true);
+    case "quiznext": view.i++; view.picked = null; return render();
+    case "next":
+      if (view.prov) {
+        if (view.i === view.order.length - 1) { view = { name: "result" }; return render(); }
+        view.i++; view.n = view.order[view.i]; view.shown = false; return render();
+      }
+      var nx = nextToPractise(view.n);
+      view = nx ? { name: "question", n: nx } : { name: "start" };
+      return render();
+    case "copy":
+      var box = document.getElementById("copy-box"), status = document.getElementById("copy-status");
+      function fallback() { box.focus(); box.select(); status.textContent = "Texten är markerad. Kopiera den med snabbmenyn eller tangentbordet."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(function () { status.textContent = "Svaren är kopierade."; }, fallback);
+      } else { fallback(); }
+      return;
+  }
+});
+render();
+</script>
+</body>
+</html>
